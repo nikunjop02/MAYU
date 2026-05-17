@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise For Mayu!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap');
+
+        body, html {
+            margin: 0; padding: 0;
+            background-color: #080810;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* WARNING TEXT (Professional) */
+        #warning-text {
+            color: #ff9f43;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            animation: blink 1.5s infinite;
+            background: rgba(0,0,0,0.6);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ff9f43;
+            width: 90%;
+            max-width: 400px;
+            line-height: 1.5;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        /* INSTRUCTION TEXT */
+        #instruction {
+            font-size: 1.3rem;
+            color: #48dbfb;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(72, 219, 251, 0.5);
+        }
+
+        /* PHOTO CONTAINER WITH FRAME */
+        .box-container {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-bottom: 50px;
+            border-radius: 50%;
+            padding: 10px;
+            background: linear-gradient(45deg, #ffd700, #ffaa00, #ff6b6b);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+        }
+
+        .box-container:active {
+            transform: scale(0.95);
+        }
+
+        /* DOST KA PHOTO STYLING */
+        #friend-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover; 
+            border: 5px solid #fff;
+            display: block;
+            user-select: none;
+        }
+
+        /* SHAKE ANIMATION FOR PHOTO */
+        .shake-photo {
+            animation: shakePhoto 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes shakePhoto {
+            10%, 90% { transform: translate3d(-3px, 0, 0); }
+            20%, 80% { transform: translate3d(5px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-8px, 0, 0); }
+            40%, 60% { transform: translate3d(8px, 0, 0); }
+        }
+
+        /* PRANK BUTTON */
+        #prankBtn {
+            background-color: #ff4757;
+            color: #ffffff;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 900;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        #prankBtn:active { transform: scale(0.95); }
+
+        /* PRANK MESSAGE (Solid White Shadow) */
+        #prankMessage {
+            display: none;
+            color: #ff4757;
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 0 #fff, -3px -3px 0 #fff, 3px -3px 0 #fff, -3px 3px 0 #fff;
+            animation: shakeText 0.3s infinite;
+        }
+
+        @keyframes shakeText {
+            0% { transform: translate(2px, 2px) rotate(0deg); }
+            25% { transform: translate(-2px, -2px) rotate(-2deg); }
+            50% { transform: translate(-3px, 0px) rotate(2deg); }
+            75% { transform: translate(3px, 2px) rotate(0deg); }
+            100% { transform: translate(2px, -2px) rotate(0deg); }
+        }
+
+        /* SURPRISE SECTION */
+        #surprise-section {
+            display: none;
+            text-align: center;
+            animation: popUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popUp {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* NEW LADLE TEXT */
+        .ladle-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: -5px; /* Niche wale text ke paas laane ke liye */
+        }
+
+        .bday-text {
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(to right, #48dbfb, #1dd1a1, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+            margin-top: 0;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        /* PREMIUM MAYU TEXT */
+        .premium-sub-text {
+            color: #ffd700;
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .music-player {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            margin-top: 10px;
+            width: 90%;
+            max-width: 350px;
+        }
+
+        audio { width: 100%; height: 40px; outline: none; }
+    </style>
+</head>
+<body>
+
+    <div id="warning-text">
+        ⚠️ ZAROORI SUCHNA:<br>NICHE WALA LAL BUTTON GALTI SE BHI MAT DABANA
+    </div>
+    
+    <div id="instruction">SUPRISE KE LIYE 3 BAR DABAYE</div>
+    
+    <div class="box-container" id="box-container" onclick="openBox()">
+        <img id="friend-photo" src="dost_ka_photo.jpg" alt="">
+    </div>
+
+    <button id="prankBtn" onclick="triggerPrank()">🚫 YE MAT DABANA</button>
+
+    <div id="prankMessage">kya chheda Bhosdi</div>
+    <audio id="prank-audio" src="prank.mp3"></audio>
+
+    <div id="surprise-section">
+        <div class="ladle-text">ME KAA LADLE</div>
+        <h1 class="bday-text">HAPPY BIRTHDAY</h1>
+        <div class="premium-sub-text">HAPPY BIRTHDAY MAYU</div>
+        
+        <div class="music-player">
+            <p style="margin-top:0; font-weight:700; color:#fff; letter-spacing: 1px;">MAYU SAPATA SONG</p>
+            <audio id="bday-audio" controls>
+                <source src="dost_song.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        let clicks = 0;
+
+        function openBox() {
+            clicks++;
+            const photoContainer = document.getElementById('box-container');
+            const instruction = document.getElementById('instruction');
+
+            if (clicks === 1) {
+                instruction.innerText = "HAJU DABAV MAYU";
+                photoContainer.classList.add('shake-photo');
+                setTimeout(() => photoContainer.classList.remove('shake-photo'), 500);
+            } 
+            else if (clicks === 2) {
+                instruction.innerText = "OHHH MAYUUU HAJU 1 VAR";
+                photoContainer.classList.add('shake-photo');
+                setTimeout(() => photoContainer.classList.remove('shake-photo'), 500);
+            } 
+            else if (clicks === 3) {
+                document.getElementById('box-container').style.display = 'none';
+                document.getElementById('instruction').style.display = 'none';
+                document.getElementById('warning-text').style.display = 'none';
+                document.getElementById('prankBtn').style.display = 'none';
+                
+                document.getElementById('surprise-section').style.display = 'flex';
+                document.getElementById('surprise-section').style.flexDirection = 'column';
+                document.getElementById('surprise-section').style.alignItems = 'center';
+
+                fireConfetti();
+                document.getElementById('bday-audio').play().catch(e => console.log(e));
+            }
+        }
+
+        function triggerPrank() {
+            document.getElementById('box-container').style.display = 'none';
+            document.getElementById('instruction').style.display = 'none';
+            document.getElementById('warning-text').style.display = 'none';
+            document.getElementById('prankBtn').style.display = 'none';
+            document.getElementById('surprise-section').style.display = 'none';
+
+            document.getElementById('prankMessage').style.display = 'block';
+            document.getElementById('prank-audio').play().catch(e => console.log(e));
+        }
+
+        function fireConfetti() {
+            var duration = 4 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) { return clearInterval(interval); }
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
